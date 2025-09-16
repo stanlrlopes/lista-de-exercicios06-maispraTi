@@ -1,0 +1,51 @@
+/* src/02-css-modules/styles/globals.css */
+
+/* :root e [data-theme="dark"] contêm nossos tokens. 
+   Eles precisam ser globais para que todos os módulos possam acessá-los com var(). */
+:root {
+  /* Tokens de Cor */
+  --color-primary: #007bff;
+  --color-primary-hover: #0056b3;
+  --color-text: #212529;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: #dee2e6;
+  --color-tag-new: #17a2b8;
+  --color-tag-promo: #dc3545;
+  --color-rating: #ffc107;
+  --color-focus-ring: #80bdff;
+  --color-skeleton-base: #e0e0e0;
+
+  /* Outros Tokens */
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --radius: 8px;
+  --transition-speed: 200ms;
+}
+
+[data-theme="dark"] {
+  --color-primary: #38a1f4;
+  --color-primary-hover: #1681d1;
+  --color-text: #f8f9fa;
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-border: #495057;
+  --color-focus-ring: #007bff;
+  --color-skeleton-base: #333;
+}
+
+/* --- Estilos Globais de Base --- */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* --- Acessibilidade: Focus Ring Visível --- */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}

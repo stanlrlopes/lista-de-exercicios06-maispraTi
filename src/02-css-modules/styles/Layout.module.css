@@ -1,0 +1,10 @@
+/* src/02-css-modules/styles/Layout.module.css */
+.productGrid {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  grid-template-columns: 1fr; /* ≤ 480px */
+}
+@media (min-width: 481px) { .productGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 769px) { .productGrid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1025px) { .productGrid { grid-template-columns: repeat(4, 1fr); } }

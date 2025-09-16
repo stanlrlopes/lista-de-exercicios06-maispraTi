@@ -1,0 +1,50 @@
+# Arquivo .gitignore para projetos Vite + React
+
+# # # Dependências # # #
+# A pasta node_modules contém todos os pacotes de terceiros. 
+# Ela é gigante e pode ser recriada a qualquer momento com 'npm install'.
+# Esta é a regra mais importante de todas.
+/node_modules
+
+# # # Build e Arquivos Gerados # # #
+# A pasta 'dist' é gerada quando você faz o build do projeto para produção.
+# É código compilado, não código-fonte.
+/dist
+/dist-ssr
+
+# # # Variáveis de Ambiente e Segredos # # #
+# Nunca envie arquivos .env para o GitHub! Eles podem conter senhas,
+# chaves de API e outras informações sensíveis.
+.env
+.env.*
+!.env.example
+
+# # # Logs # # #
+# Arquivos de log de erros do npm e de outras ferramentas.
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# # # Cache e Arquivos Temporários de Ferramentas # # #
+# Cache gerado pelo Vite para otimizar o desenvolvimento.
+.vite/
+.npm
+.yarn-integrity
+
+# # # Arquivos de Sistema Operacional # # #
+# Arquivos gerados automaticamente pelo macOS e Windows.
+.DS_Store
+Thumbs.db
+
+# # # Arquivos de IDE/Editor # # #
+# Pastas de configuração de editores de código populares.
+# Isso evita que as configurações pessoais de um desenvolvedor afetem os outros.
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

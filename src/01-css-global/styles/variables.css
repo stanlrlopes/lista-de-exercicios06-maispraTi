@@ -1,0 +1,39 @@
+/* src/01-css-global/styles/variables.css */
+:root {
+  /* Tokens de Cor */
+  --color-primary: #007bff;
+  --color-primary-hover: #0056b3;
+  --color-text: #212529;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: #dee2e6;
+  --color-tag-new: #17a2b8;
+  --color-tag-promo: #dc3545;
+  --color-rating: #ffc107;
+  --color-focus-ring: #80bdff;
+  --color-skeleton-base: #e0e0e0;
+
+  /* Tokens de Sombra */
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Tokens de Espaçamento e Raio */
+  --radius: 8px;
+  --spacing-2: 0.5rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+
+  /* Tokens de Transição */
+  --transition-speed: 200ms;
+}
+
+[data-theme="dark"] {
+  --color-primary: #38a1f4;
+  --color-primary-hover: #1681d1;
+  --color-text: #f8f9fa;
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-border: #495057;
+  --color-focus-ring: #007bff;
+  --color-skeleton-base: #333;
+}

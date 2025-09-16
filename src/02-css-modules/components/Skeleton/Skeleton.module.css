@@ -1,0 +1,22 @@
+/* src/02-css-modules/components/Skeleton/Skeleton.module.css */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+.skeleton {
+  background-color: var(--color-skeleton-base);
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.imageWrapper {
+  composes: skeleton; /* Herda os estilos de .skeleton */
+  aspect-ratio: 1 / 1;
+}
+
+.text {
+  composes: skeleton;
+  height: 1em;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+}

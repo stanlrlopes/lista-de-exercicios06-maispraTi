@@ -1,0 +1,125 @@
+/* src/01-css-global/styles/components.css */
+
+/* --- Globais & Reset --- */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* --- Acessibilidade: Focus Ring Visível --- */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* --- Navbar --- */
+.navbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: 0 var(--spacing-6);
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+.navbar__logo { font-weight: bold; font-size: 1.5rem; }
+.navbar__actions { display: flex; align-items: center; gap: var(--spacing-4); }
+.navbar__actions button { background: none; border: none; cursor: pointer; font-size: 1.5rem; padding: var(--spacing-2); }
+
+/* --- Grid de Produtos (Responsivo com Breakpoints Exatos) --- */
+.product-grid {
+  display: grid;
+  gap: var(--spacing-6);
+  padding: var(--spacing-6);
+  grid-template-columns: 1fr; /* ≤ 480px: 1 col (padrão) */
+}
+@media (min-width: 481px) { .product-grid { grid-template-columns: repeat(2, 1fr); } } /* 481–768px: 2 cols */
+@media (min-width: 769px) { .product-grid { grid-template-columns: repeat(3, 1fr); } } /* 769–1024px: 3 cols */
+@media (min-width: 1025px) { .product-grid { grid-template-columns: repeat(4, 1fr); } } /* ≥ 1025px: 4 cols */
+
+/* --- Product Card --- */
+.product-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Para o posicionamento da tag */
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.product-card__image-wrapper { aspect-ratio: 1 / 1; background-color: var(--color-skeleton-base); }
+.product-card__image { width: 100%; height: 100%; object-fit: cover; }
+.product-card__info { padding: var(--spacing-4); flex-grow: 1; display: flex; flex-direction: column; }
+.product-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  height: 3em; /* 2 linhas * 1.5 line-height */
+  line-height: 1.5;
+  margin: 0 0 var(--spacing-2);
+  /* Técnica de Ellipsis para múltiplas linhas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-card__price { font-size: 1.25rem; font-weight: bold; margin: auto 0 var(--spacing-2) 0; }
+.product-card__rating { color: var(--color-rating); margin-bottom: var(--spacing-4); }
+.product-card__tag {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  color: white;
+  padding: var(--spacing-2);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1;
+}
+.product-card__tag--novo { background-color: var(--color-tag-new); }
+.product-card__tag--promo { background-color: var(--color-tag-promo); }
+.product-card__actions { margin-top: auto; }
+
+/* --- Botão --- */
+.btn {
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  width: 100%;
+  display: inline-block;
+  text-align: center;
+}
+.btn--solid { background-color: var(--color-primary); color: white; border-color: var(--color-primary); }
+.btn--solid:hover:not(:disabled) { background-color: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.btn--outline { background-color: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+.btn--outline:hover:not(:disabled) { background-color: var(--color-primary); color: white; }
+.btn--ghost { background-color: transparent; border-color: transparent; color: var(--color-primary); }
+.btn--ghost:hover:not(:disabled) { background-color: var(--color-primary); color: white; opacity: 0.1; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- Skeleton --- */
+.skeleton {
+  background-color: var(--color-skeleton-base);
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+.skeleton-text { height: 1em; margin-bottom: 0.5rem; border-radius: 4px; }

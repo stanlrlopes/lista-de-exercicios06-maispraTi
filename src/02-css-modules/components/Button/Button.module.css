@@ -1,0 +1,25 @@
+/* src/02-css-modules/components/Button/Button.module.css */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  width: 100%;
+  display: inline-block;
+  text-align: center;
+}
+
+/* As variantes agora são classes simples, pois o escopo é garantido */
+.solid { background-color: var(--color-primary); color: white; border-color: var(--color-primary); }
+.solid:hover:not(:disabled) { background-color: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+
+.outline { background-color: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+.outline:hover:not(:disabled) { background-color: var(--color-primary); color: white; }
+
+.ghost { background-color: transparent; border-color: transparent; color: var(--color-primary); }
+.ghost:hover:not(:disabled) { background-color: var(--color-primary); color: white; opacity: 0.1; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
